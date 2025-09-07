@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
-        :root {
+               :root {
             --purple-blue: #424874;
             --light-purple: #A6B1E1;
             --lavender: #DCD6F7;
@@ -66,7 +66,7 @@
         header {
             background-color: var(--purple-blue);
             color: var(--pale-lavender);
-            padding: 2rem 0;
+            padding: 1.5rem 0;
             border-bottom: 5px solid var(--light-purple);
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             text-align: center;
@@ -81,13 +81,14 @@
         }
 
         .logo {
-            width: 60px;
-            height: 60px;
+            width: 50px;
+            height: 50px;
         }
 
         .header-title {
             margin-bottom: 0.5rem;
             font-weight: bold;
+            font-size: 1.5rem;
         }
         
         .exam-info {
@@ -116,8 +117,8 @@
             border: 1px solid var(--light-purple);
             border-radius: 10px;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            margin-bottom: 2rem;
-            padding: 2rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
@@ -128,25 +129,26 @@
 
         .question-number {
             font-weight: bold;
-            font-size: 1.25rem;
+            font-size: 1.1rem;
             color: var(--purple-blue);
             margin-bottom: 1rem;
         }
 
         .question-text {
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
         }
 
         .form-check-label {
             cursor: pointer;
             width: 100%;
-            padding: 0.75rem 1rem;
+            padding: 0.6rem 0.8rem;
             border-radius: 8px;
             transition: background-color 0.2s ease, transform 0.1s ease;
             background-color: var(--pale-lavender);
             border: 1px solid var(--lavender);
             margin-bottom: 0.5rem;
+            font-size: 0.95rem;
         }
 
         .form-check-label:hover {
@@ -164,7 +166,8 @@
         .navigation-buttons {
             display: flex;
             justify-content: space-between;
-            margin-top: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
         }
 
         .btn-primary {
@@ -188,7 +191,7 @@
         }
 
         .progress-container {
-            margin-top: 2rem;
+            margin-top: 1.5rem;
         }
 
         .progress-bar {
@@ -196,14 +199,14 @@
         }
 
         .quiz-results {
-            margin-top: 2rem;
+            margin-top: 1.5rem;
         }
         
         .result-item {
             background-color: #fff;
             border-left: 5px solid;
-            padding: 1rem;
-            margin-bottom: 1rem;
+            padding: 0.8rem;
+            margin-bottom: 0.8rem;
             border-radius: 5px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
@@ -218,8 +221,8 @@
 
         .result-title {
             font-weight: bold;
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
         }
 
         .correct-answer {
@@ -230,8 +233,8 @@
         /* New styles for the login page */
         .login-container {
             max-width: 500px;
-            margin: 5rem auto;
-            padding: 2rem;
+            margin: 3rem auto;
+            padding: 1.5rem;
             background-color: white;
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
@@ -239,50 +242,51 @@
 
         .login-title {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             color: var(--purple-blue);
         }
 
         /* New styles for question navigation */
         .question-nav-container {
             position: fixed;
-            right: 20px;
+            right: 10px;
             top: 50%;
             transform: translateY(-50%);
             background-color: white;
-            padding: 1rem;
+            padding: 0.8rem;
             border-radius: 10px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             max-height: 80vh;
             overflow-y: auto;
-            width: 250px;
+            width: 200px;
             z-index: 1000;
         }
 
         .question-nav-title {
             font-weight: bold;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
             text-align: center;
             color: var(--purple-blue);
             border-bottom: 2px solid var(--lavender);
-            padding-bottom: 0.5rem;
+            padding-bottom: 0.4rem;
+            font-size: 0.9rem;
         }
 
         .question-nav-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 0.5rem;
+            gap: 0.4rem;
         }
 
         .question-nav-item {
-            width: 30px;
-            height: 30px;
+            width: 25px;
+            height: 25px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 5px;
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             transition: all 0.2s ease;
         }
 
@@ -304,21 +308,24 @@
 
         .student-info-bar {
             background-color: var(--lavender);
-            padding: 0.5rem 1rem;
+            padding: 0.4rem 0.8rem;
             border-radius: 5px;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .student-name, .student-id {
             font-weight: bold;
             color: var(--purple-blue);
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
         }
 
         .restart-btn {
-            margin-top: 2rem;
+            margin-top: 1.5rem;
             text-align: center;
         }
         
@@ -326,8 +333,8 @@
         .motivational-message {
             background-color: var(--pale-lavender);
             border-radius: 8px;
-            padding: 1rem;
-            margin-top: 1.5rem;
+            padding: 0.8rem;
+            margin-top: 1.2rem;
             text-align: center;
             font-style: italic;
             border-right: 4px solid var(--light-purple);
@@ -336,7 +343,7 @@
         
         .motivational-message.arabic {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             color: var(--purple-blue);
             direction: rtl;
         }
@@ -363,6 +370,122 @@
         .form-control.is-invalid ~ .invalid-feedback {
             display: block;
         }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 0;
+            }
+            
+            .header-title {
+                font-size: 1.2rem;
+            }
+            
+            .logo {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .exam-info {
+                font-size: 0.8rem;
+            }
+            
+            .timer-container {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .login-container {
+                margin: 2rem auto;
+                padding: 1.2rem;
+            }
+            
+            .card {
+                padding: 1.2rem;
+                margin-bottom: 1.2rem;
+            }
+            
+            .question-number {
+                font-size: 1rem;
+            }
+            
+            .question-text {
+                font-size: 0.95rem;
+            }
+            
+            .form-check-label {
+                padding: 0.5rem 0.7rem;
+                font-size: 0.9rem;
+            }
+            
+            .student-info-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .student-name, .student-id {
+                font-size: 0.85rem;
+            }
+            
+            .question-nav-container {
+                position: relative;
+                width: 100%;
+                max-height: none;
+                margin-bottom: 1.5rem;
+                top: auto;
+                right: auto;
+                transform: none;
+            }
+            
+            .question-nav-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .navigation-buttons .btn {
+                width: 100%;
+            }
+            
+            .motivational-message.arabic {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            
+            .header-title {
+                font-size: 1.1rem;
+            }
+            
+            .question-nav-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            .question-nav-item {
+                width: 22px;
+                height: 22px;
+                font-size: 0.75rem;
+            }
+            
+            .card {
+                padding: 1rem;
+            }
+            
+            .question-text {
+                font-size: 0.9rem;
+            }
+            
+            .form-check-label {
+                font-size: 0.85rem;
+            }}
     </style>
 </head>
 <body>
@@ -983,3 +1106,4 @@
     </script>
 </body>
 </html>
+
