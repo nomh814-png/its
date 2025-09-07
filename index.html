@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITS Device Configuration and Management Exam</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --purple-blue: #424874;
+            --light-purple: #A6B1E1;
+            --lavender: #DCD6F7;
+            --pale-lavender: #F4EEFF;
+        }
+
+        body {
+            background-color: var(--pale-lavender);
+            color: var(--purple-blue);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background-color: var(--light-purple);
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: -1;
+            animation: move-blob-1 15s infinite ease-in-out;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            bottom: -50px;
+            right: -50px;
+            width: 250px;
+            height: 250px;
+            background-color: var(--lavender);
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: -1;
+            animation: move-blob-2 20s infinite ease-in-out;
+        }
+
+        @keyframes move-blob-1 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(calc(100vw - 100px), calc(100vh - 100px)); }
+        }
+
+        @keyframes move-blob-2 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(calc(-100vw + 100px), calc(-100vh + 100px)); }
+        }
+
+        .container {
+            max-width: 1000px;
+        }
+
+        header {
+            background-color: var(--purple-blue);
+            color: var(--pale-lavender);
+            padding: 2rem 0;
+            border-bottom: 5px solid var(--light-purple);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+        }
+
+        .header-title {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .exam-info {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .timer-container {
+            background-color: var(--lavender);
+            color: var(--purple-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .card {
+            background-color: #fff;
+            border: 1px solid var(--light-purple);
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-number {
+            font-weight: bold;
+            font-size: 1.25rem;
+            color: var(--purple-blue);
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-check-label {
+            cursor: pointer;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            background-color: var(--pale-lavender);
+            border: 1px solid var(--lavender);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-check-label:hover {
+            background-color: var(--lavender);
+            transform: translateX(5px);
+        }
+
+        .form-check-input:checked + .form-check-label {
+            background-color: var(--light-purple);
+            color: white;
+            border-color: var(--purple-blue);
+            font-weight: bold;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            background-color: var(--purple-blue);
+            border-color: var(--purple-blue);
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--light-purple);
+            border-color: var(--light-purple);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+        .btn-secondary:hover {
+             background-color: #5a6268;
+             border-color: #5a6268;
+        }
+
+        .progress-container {
+            margin-top: 2rem;
+        }
+
+        .progress-bar {
+            background-color: var(--purple-blue);
+        }
+
+        .quiz-results {
+            margin-top: 2rem;
+        }
+        
+        .result-item {
+            background-color: #fff;
+            border-left: 5px solid;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .result-item.correct {
+            border-color: #28a745;
+        }
+
+        .result-item.incorrect {
+            border-color: #dc3545;
+        }
+
+        .result-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .correct-answer {
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        /* New styles for the login page */
+        .login-container {
+            max-width: 500px;
+            margin: 5rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--purple-blue);
+        }
+
+        /* New styles for question navigation */
+        .question-nav-container {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-height: 80vh;
+            overflow-y: auto;
+            width: 250px;
+            z-index: 1000;
+        }
+
+        .question-nav-title {
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--purple-blue);
+            border-bottom: 2px solid var(--lavender);
+            padding-bottom: 0.5rem;
+        }
+
+        .question-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+        }
+
+        .question-nav-item {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .question-nav-item.current {
+            background-color: var(--purple-blue);
+            color: white;
+            font-weight: bold;
+        }
+
+        .question-nav-item.answered {
+            background-color: var(--light-purple);
+            color: white;
+        }
+
+        .question-nav-item.not-answered {
+            background-color: var(--pale-lavender);
+            color: var(--purple-blue);
+        }
+
+        .student-info-bar {
+            background-color: var(--lavender);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .student-name, .student-id {
+            font-weight: bold;
+            color: var(--purple-blue);
+        }
+
+        .restart-btn {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        /* New styles for motivational messages */
+        .motivational-message {
+            background-color: var(--pale-lavender);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            font-style: italic;
+            border-right: 4px solid var(--light-purple);
+            animation: fadeIn 1s ease;
+        }
+        
+        .motivational-message.arabic {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1.1rem;
+            color: var(--purple-blue);
+            direction: rtl;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* New styles for validation */
+        .is-invalid {
+            border-color: #dc3545 !important;
+        }
+        
+        .invalid-feedback {
+            display: none;
+            width: 100%;
+            margin-top: 0.25rem;
+            font-size: 0.875em;
+            color: #dc3545;
+        }
+        
+        .was-validated .form-control:invalid ~ .invalid-feedback,
+        .form-control.is-invalid ~ .invalid-feedback {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header data-aos="fade-down" data-aos-duration="1000">
+        <div class="container">
+            <div class="logo-container">
+                <h1 class="header-title">🤕INFORMATION TECHNOLOGY<br>SPECIALIST</h1>
+            </div>
+            <p class="exam-info">Device Configuration and Management Exam</p>
+            <div class="timer-container" id="timer" style="display: none;">
+                Time Remaining: 50:00
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <!-- Login Form -->
+        <div id="login-container" class="login-container">
+            <h2 class="login-title">Exam Login</h2>
+            <form id="login-form" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="studentName" class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="studentName" required>
+                    <div class="invalid-feedback">
+                        Please enter your full name.
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="studentID" class="form-label">Student ID</label>
+                    <input type="text" class="form-control" id="studentID" required>
+                    <div class="invalid-feedback">
+                        Please enter your student ID.
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Start Exam</button>
+            </form>
+        </div>
+
+        <!-- Student Info Bar -->
+        <div id="student-info-bar" class="student-info-bar" style="display: none;">
+            <div class="student-name" id="display-student-name"></div>
+            <div class="student-id" id="display-student-id"></div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" style="display: none;">
+            <!-- Questions will be injected here by JavaScript -->
+        </div>
+
+        <!-- Question Navigation -->
+        <div id="question-nav-container" class="question-nav-container" style="display: none;">
+            <div class="question-nav-title">Questions</div>
+            <div class="question-nav-grid" id="question-nav-grid">
+                <!-- Question navigation items will be injected here -->
+            </div>
+        </div>
+
+        <div id="quiz-navigation" class="navigation-buttons d-flex justify-content-between mt-4" style="display: none;">
+            <button class="btn btn-secondary" id="prev-btn">Previous</button>
+            <button class="btn btn-primary" id="next-btn">Next</button>
+        </div>
+
+        <div class="progress-container" id="progress-container" style="display: none;">
+            <div class="progress" role="progressbar" aria-label="Question Progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Restart Button -->
+        <div class="restart-btn" id="restart-btn" style="display: none;">
+            <button class="btn btn-primary" id="restart-exam-btn">Restart Exam</button>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init();
+            
+            // List of Arabic motivational messages
+            const motivationalMessages = [
+                "استمر، أنت تقوم بعمل رائع! 🌟",
+                "النجاح هو مجموع الجهود الصغيرة المتكررة يومياً. 💪",
+                "لا تستسلم، فالعقبات هي التي تجعل النجاح أحلى. 🏆",
+                "ثقتك بنفسك هي مفتاح نجاحك. 🔑",
+                "كل خطوة تتخذها تقربك أكثر من هدفك. 🚀",
+                "التحديات هي ما تجعل الحياة مثيرة للاهتمام. 🌈",
+                "أنت أقوى مما تعتقد، وأذكى مما تظن. 🧠",
+                "الإصرار هو ما يحول الأحلام إلى واقع. ✨",
+                "لا توجد حدود لما يمكنك تحقيقه عندما تؤمن بنفسك. 🌠",
+                "استخدم معرفتك وقدراتك، أنت على الطريق الصحيح. 🗺️",
+                "التميز ليس مهارة، بل هو موقف. 🌟",
+                "أنت تبني مستقبلك بقراراتك اليومية. 🏗️",
+                "العقل المليء بالشغف لا يعرف المستحيل. 🔥",
+                "كن أنت التغيير الذي تريد أن تراه في العالم. 🌍",
+                "النجاح هو أن تنتقل من فشل إلى فشل دون أن تفقد حماسك. 📈"
+            ];
+            
+            const quizData = [
+                {
+                    question: "You are trying to access a file in a folder that is located on a Windows 10 computer. You are accessing the file over the network from a second computer. You have the following permissions: NTFS: Full Control, Share: Read Only. For each statement, select True or False: You will be able to read the file.",
+                    options: ["True", "False"],
+                    answer: "True"
+                },
+                {
+                    question: "You are trying to access a file in a folder that is located on a Windows 10 computer. You are accessing the file over the network from a second computer. You have the following permissions: NTFS: Full Control, Share: Read Only. For each statement, select True or False: You will be able to delete the file.",
+                    options: ["True", "False"],
+                    answer: "False"
+                },
+                {
+                    question: "You are trying to access a file in a folder that is located on a Windows 10 computer. You are accessing the file over the network from a second computer. You have the following permissions: NTFS: Full Control, Share: Read Only. For each statement, select True or False: You will be able to change the file.",
+                    options: ["True", "False"],
+                    answer: "False"
+                },
+                {
+                    question: "You enroll in a video-editing class. You will be working with video files that exceed 5 GB in size. You purchase a 2 TB USB flash drive to store the files. You need to format the drive so you can connect it to your Windows 10 computer at home. Which file system should you install on the drive?",
+                    options: ["FAT", "FAT32", "exFAT", "CDFS"],
+                    answer: "exFAT"
+                },
+                {
+                    question: "You are the system administrator for your organization. You need to ensure that any application requesting an elevation of privilege performs a public key infrastructure check. Which User Account Control (UAC) setting should you enable?",
+                    options: ["Only elevate UIAccess applications that are installed in secure locations", "Switch to the secure desktop when prompting for elevation", "Only elevate executables that are signed and validated", "Detect application installations and prompt for elevation"],
+                    answer: "Only elevate executables that are signed and validated"
+                },
+                {
+                    question: "Which settings should you customize to configure accessibility features?",
+                    options: ["System", "Ease of Access", "Personalization", "Accounts"],
+                    answer: "Ease of Access"
+                },
+                {
+                    question: "A file named AccountReps was created by Sam. You are not an Administrator on the computer where the file is stored. You need to grant Read permission to Amir. What should you do?",
+                    options: ["Have Sam grant you the Modify permission for the file.", "Change the file permissions by connecting through a shared folder.", "Have Sam grant you the Take Ownership permission for the file.", "Turn off User Account Control (UAC)."],
+                    answer: "Have Sam grant you the Take Ownership permission for the file."
+                },
+                {
+                    question: "Which characteristic of cloud applications allows them to be able to rapidly meet a surge in demand with consistent-results?",
+                    options: ["Redundancy", "Reliability", "Fault Tolerance", "Scalability"],
+                    answer: "Scalability"
+                },
+                {
+                    question: "Move each backup type from the list on the left to the correct description on the right: A backup of all data on the drive at a given time.",
+                    options: ["Full", "Incremental", "Differential", "Mirror"],
+                    answer: "Full"
+                },
+                {
+                    question: "Move each backup type from the list on the left to the correct description on the right: A backup of all data created or changed since the last backup.",
+                    options: ["Full", "Incremental", "Differential", "Mirror"],
+                    answer: "Incremental"
+                },
+                {
+                    question: "Move each backup type from the list on the left to the correct description on the right: A backup of all data created or changed since the last full backup.",
+                    options: ["Full", "Incremental", "Differential", "Mirror"],
+                    answer: "Differential"
+                },
+                {
+                    question: "Move each backup type from the list on the left to the correct description on the right: A backup that automatically updates as data changes on the drive.",
+                    options: ["Full", "Incremental", "Differential", "Mirror"],
+                    answer: "Mirror"
+                },
+                {
+                    question: "In which order are group policies applied?",
+                    options: ["Domain Group Policy, Local Group Policy, Organizational Unit Group Policy, Site Group Policy", "Local Group Policy, Site Group Policy, Domain Group Policy, Organizational Unit Group Policy", "Site Group Policy, Local Group Policy, Organizational Unit Group Policy, Domain Group Policy", "Organizational Unit Group Policy, Domain Group Policy, Site Group Policy, Local Group Policy"],
+                    answer: "Local Group Policy, Site Group Policy, Domain Group Policy, Organizational Unit Group Policy"
+                },
+                {
+                    question: "What is a feature of the Microsoft Store?",
+                    options: ["It hosts non-Windows apps that users can convert for installation on Windows platforms.", "It provides an online repository from which developers can test and distribute Windows 10 app source code.", "It allows users to install apps that have been verified to work correctly on Windows.", "It hosts legacy desktop apps that users can download for installation on Windows 10 PCs."],
+                    answer: "It allows users to install apps that have been verified to work correctly on Windows."
+                },
+                {
+                    question: "For each port connection type, select Audio, Video, or Audio & Video to indicate the data it transmits: DisplayPort",
+                    options: ["Audio", "Video", "Audio & Video"],
+                    answer: "Audio & Video"
+                },
+                {
+                    question: "For each port connection type, select Audio, Video, or Audio & Video to indicate the data it transmits: DVI",
+                    options: ["Audio", "Video", "Audio & Video"],
+                    answer: "Video"
+                },
+                {
+                    question: "For each port connection type, select Audio, Video, or Audio & Video to indicate the data it transmits: HDMI",
+                    options: ["Audio", "Video", "Audio & Video"],
+                    answer: "Audio & Video"
+                },
+                {
+                    question: "For each port connection type, select Audio, Video, or Audio & Video to indicate the data it transmits: USB-C",
+                    options: ["Audio", "Video", "Audio & Video"],
+                    answer: "Audio & Video"
+                },
+                {
+                    question: "For each port connection type, select Audio, Video, or Audio & Video to indicate the data it transmits: VGA",
+                    options: ["Audio", "Video", "Audio & Video"],
+                    answer: "Video"
+                },
+                {
+                    question: "Your wireless keyboard is not working. You need to troubleshoot the problem. Which two steps should you take? (Choose 2.)",
+                    options: ["Disable Windows firewall", "Confirm that the device driver is installed.", "Restart the wireless network adapter.", "Change the keyboard batteries."],
+                    answer: ["Confirm that the device driver is installed.", "Change the keyboard batteries."]
+                },
+                {
+                    question: "Which three tasks can be performed by using the Disk Management tool in Windows 10? (Choose 3.)",
+                    options: ["Create a volume", "Compress the files on a volume.", "Format a volume.", "Create a restore point.", "Initialize a new disk"],
+                    answer: ["Create a volume", "Format a volume.", "Initialize a new disk"]
+                },
+                {
+                    question: "You need to lower the risk of a virus infection that is sent as an attachment through email. Which two actions should you take? (Choose 2.)",
+                    options: ["Use SSL to access the email service", "Run antivirus software on the client.", "Open only attachments received from trusted sources", "Turn on the Windows firewall"],
+                    answer: ["Run antivirus software on the client.", "Open only attachments received from trusted sources"]
+                },
+                {
+                    question: "You are tracking hardware and software inventory on various devices. You need to support communication between the devices and the Microsoft Intune administrative console. Which device requirement must be met?",
+                    options: ["Devices must enroll in the Intune service.", "All devices must be domain members.", "All enrolled devices must be in the same device category", "Windows computers must run Windows 8.1 or later."],
+                    answer: "Devices must enroll in the Intune service."
+                },
+                {
+                    question: "Which type of backup, in combination with the full backup, allows you to restore all data most quickly?",
+                    options: ["Copy", "Differential", "Incremental", "Incremental forever"],
+                    answer: "Differential"
+                },
+                {
+                    question: "Which two types of Windows updates might be included in a Quality update? (Choose 2.)",
+                    options: ["Feature updates", "Critical updates", "Security updates", "Microsoft product updates"],
+                    answer: ["Critical updates", "Security updates"]
+                },
+                {
+                    question: "A user reports that the display cable frequently disconnects itself from their monitor. They would like a display cable with a connector that latches in place. Which type of display connector should you recommend?",
+                    options: ["HDMI", "USB-C", "DisplayPort", "Thunderbolt"],
+                    answer: "DisplayPort"
+                },
+                {
+                    question: "In which Microsoft cloud service can you participate in video conferences?",
+                    options: ["Teams", "Azure", "OneDrive", "Intune"],
+                    answer: "Teams"
+                },
+                {
+                    question: "You recently installed new software. When you start your computer, it displays the message 'Scan drive for errors'. In the Properties dialog box shown, where should you go to start the utility that scans your drive?",
+                    options: ["Disk Cleanup", "The Hardware tab", "The Security tab", "The Tools tab"],
+                    answer: "The Tools tab"
+                },
+                {
+                    question: "Your company is encountering problems with employees not purging deleted email messages from their Deleted Items folders. You need to implement a company-wide solution that meets the following requirements: Email messages remain in the Deleted Items folder no longer than a specified amount of time. Individual users can't change the settings you implement. Which solution meets the requirements?",
+                    options: ["Retention Label", "Acceptable Use Policy", "File Plan", "Retention Policy"],
+                    answer: "Retention Policy"
+                },
+                {
+                    question: "Your company handles sensitive documents that must be saved for a specific period of time and then deleted. The time period varies for different documents. You need to ensure that employees can classify the documents they own to determine how long they are stored. Which solution meets these conditions?",
+                    options: ["User Account Control", "Document Archive Policy", "Acceptable Use Policy", "Retention Labels"],
+                    answer: "Retention Labels"
+                },
+                {
+                    question: "The least-privileged account type required to turn on built-in Windows features is...",
+                    options: ["Standard User", "Administrator"],
+                    answer: "Administrator"
+                },
+                {
+                    question: "The least-privileged account type required to install Microsoft Store apps is...",
+                    options: ["Standard User", "Administrator"],
+                    answer: "Standard User"
+                },
+                {
+                    question: "The least-privileged account type required to install applications in the Program Files folder is...",
+                    options: ["Standard User", "Administrator"],
+                    answer: "Administrator"
+                },
+                {
+                    question: "You connect a smartphone to a Windows 10 laptop by using a USB cable. However, the operating system does not recognize the phone. You need to ensure that the most recent driver is installed. Which option should you configure?",
+                    options: ["Phone and Modem", "Windows Mobility Center", "System Configuration", "Device Manager"],
+                    answer: "Device Manager"
+                },
+                {
+                    question: "How do computer worms differ from other types of malware or spyware?",
+                    options: ["They propagate only when the infected files are copied.", "They masquerade as valid files or utilities", "They are embedded as macros in data files.", "They can self-replicate."],
+                    answer: "They can self-replicate."
+                },
+                {
+                    question: "Which Microsoft service is used to manage laptop computers and mobile devices?",
+                    options: ["Intune", "Azure", "Teams", "Yammer"],
+                    answer: "Intune"
+                },
+                {
+                    question: "Which type of information about users does biometrics evaluate?",
+                    options: ["A user's location", "Objects a user carries", "Phrases a user has memorized", "A user's physical characteristics"],
+                    answer: "A user's physical characteristics"
+                },
+                {
+                    question: "You need to uninstall a Microsoft Store application. Which two methods can you use? (Choose 2.)",
+                    options: ["Uninstall the application from the Programs and Features Control Panel applet.", "Delete the folder and files where the application is installed.", "On the Start menu, right-click the application and then click Uninstall.", "Uninstall the application from Settings, Apps, Apps & Features"],
+                    answer: ["On the Start menu, right-click the application and then click Uninstall.", "Uninstall the application from Settings, Apps, Apps & Features"]
+                },
+                {
+                    question: "What are two ways to lower the risk of a virus or other malware infection? (Choose 2)",
+                    options: ["Visit only websites that use the HTTPS protocol", "Stay current with operating system updates", "Enable Windows Defender", "Install a download manager"],
+                    answer: ["Stay current with operating system updates", "Enable Windows Defender"]
+                },
+                {
+                    question: "In which Microsoft cloud service can you participate in video conferences?",
+                    options: ["Teams", "Azure", "OneDrive", "Intune"],
+                    answer: "Teams"
+                },
+                {
+                    question: "Which Microsoft product is a collection of integrated services, including virtual machines and remote applications?",
+                    options: ["Azure", "Yammer", "Office 365", "SharePoint"],
+                    answer: "Azure"
+                },
+                {
+                    question: "What are two advantages of using a cloud storage provider instead of an intranet file server? (Choose 2)",
+                    options: ["You maintain complete control of your cloud servers", "Files are available from any location that has internet access", "Cloud storage offers less latency", "Cloud storage supports many different client devices and operating systems."],
+                    answer: ["Files are available from any location that has internet access", "Cloud storage supports many different client devices and operating systems."]
+                },
+                {
+                    question: "When you access a file that is stored in a shared folder, which permissions take precedence?",
+                    options: ["Most restrictive", "Least restrictive", "NTFS", "Share"],
+                    answer: "Most restrictive"
+                },
+                {
+                    question: "Which group must you be a member of to install Microsoft Office on a computer?",
+                    options: ["Network Configuration Operators", "Administrators", "Backup Operators", "Device Owners"],
+                    answer: "Administrators"
+                }
+            ];
+
+            let currentQuestionIndex = 0;
+            let studentName = "";
+            let studentID = "";
+            let shuffledQuizData = [];
+            let userAnswers = [];
+            const quizContainer = document.getElementById('quiz-container');
+            const nextBtn = document.getElementById('next-btn');
+            const prevBtn = document.getElementById('prev-btn');
+            const progressBar = document.getElementById('progress-bar');
+            const timerDisplay = document.getElementById('timer');
+            const loginContainer = document.getElementById('login-container');
+            const loginForm = document.getElementById('login-form');
+            const studentInfoBar = document.getElementById('student-info-bar');
+            const displayStudentName = document.getElementById('display-student-name');
+            const displayStudentID = document.getElementById('display-student-id');
+            const questionNavContainer = document.getElementById('question-nav-container');
+            const questionNavGrid = document.getElementById('question-nav-grid');
+            const quizNavigation = document.getElementById('quiz-navigation');
+            const progressContainer = document.getElementById('progress-container');
+            const restartBtn = document.getElementById('restart-btn');
+            const restartExamBtn = document.getElementById('restart-exam-btn');
+
+            const totalTime = 50 * 60; // 50 minutes in seconds
+            let timeLeft = totalTime;
+            let timerInterval;
+
+            // Login form validation and submission
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Check form validity
+                if (!loginForm.checkValidity()) {
+                    e.stopPropagation();
+                    loginForm.classList.add('was-validated');
+                    return;
+                }
+                
+                // If form is valid, get the values
+                studentName = document.getElementById('studentName').value;
+                studentID = document.getElementById('studentID').value;
+                
+                startExam();
+            });
+
+            function startExam() {
+                // Hide login, show exam components
+                loginContainer.style.display = 'none';
+                quizContainer.style.display = 'block';
+                studentInfoBar.style.display = 'flex';
+                questionNavContainer.style.display = 'block';
+                quizNavigation.style.display = 'flex';
+                progressContainer.style.display = 'block';
+                timerDisplay.style.display = 'inline-block';
+                
+                // Display student info
+                displayStudentName.textContent = `Student: ${studentName}`;
+                displayStudentID.textContent = `ID: ${studentID}`;
+                
+                // Shuffle questions
+                shuffledQuizData = [...quizData];
+                shuffleArray(shuffledQuizData);
+                
+                // Initialize user answers
+                userAnswers = new Array(shuffledQuizData.length).fill(null);
+                
+                // Initialize question navigation
+                initQuestionNavigation();
+                
+                // Start timer and render first question
+                startTimer();
+                renderQuestion();
+            }
+
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+
+            function initQuestionNavigation() {
+                questionNavGrid.innerHTML = '';
+                for (let i = 0; i < shuffledQuizData.length; i++) {
+                    const navItem = document.createElement('div');
+                    navItem.className = 'question-nav-item not-answered';
+                    navItem.textContent = i + 1;
+                    navItem.addEventListener('click', () => {
+                        saveAnswer();
+                        currentQuestionIndex = i;
+                        renderQuestion();
+                    });
+                    questionNavGrid.appendChild(navItem);
+                }
+                updateQuestionNavigation();
+            }
+
+            function updateQuestionNavigation() {
+                const navItems = questionNavGrid.querySelectorAll('.question-nav-item');
+                navItems.forEach((item, index) => {
+                    item.classList.remove('current', 'answered', 'not-answered');
+                    
+                    if (index === currentQuestionIndex) {
+                        item.classList.add('current');
+                    }
+                    
+                    if (userAnswers[index] !== null) {
+                        item.classList.add('answered');
+                    } else {
+                        item.classList.add('not-answered');
+                    }
+                });
+            }
+
+            function startTimer() {
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    const minutes = Math.floor(timeLeft / 60);
+                    const seconds = timeLeft % 60;
+                    timerDisplay.textContent = `Time Remaining: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        endQuiz();
+                    }
+                }, 1000);
+            }
+
+            function renderQuestion() {
+                const q = shuffledQuizData[currentQuestionIndex];
+                const isMultiChoice = Array.isArray(q.answer);
+                const savedAnswer = userAnswers[currentQuestionIndex];
+                
+                // Get a random motivational message
+                const randomMessage = motivationalMessages[Math.floor(Math.random() * motivationalMessages.length)];
+
+                let optionsHtml = q.options.map((option, index) => {
+                    const inputType = isMultiChoice ? 'checkbox' : 'radio';
+                    const nameAttr = isMultiChoice ? `question${currentQuestionIndex}-${index}` : `question${currentQuestionIndex}`;
+                    const isChecked = savedAnswer && (isMultiChoice ? savedAnswer.includes(option) : savedAnswer === option);
+                    
+                    return `
+                        <div class="form-check" data-aos="fade-up" data-aos-delay="${index * 100}">
+                            <input class="form-check-input" type="${inputType}" name="${nameAttr}" id="option${currentQuestionIndex}-${index}" value="${option}" ${isChecked ? 'checked' : ''}>
+                            <label class="form-check-label" for="option${currentQuestionIndex}-${index}">${option}</label>
+                        </div>
+                    `;
+                }).join('');
+
+                quizContainer.innerHTML = `
+                    <div class="card" data-aos="fade-up">
+                        <div class="card-body">
+                            <div class="question-number">Question ${currentQuestionIndex + 1} of ${shuffledQuizData.length}</div>
+                            <div class="question-text">${q.question}</div>
+                            <div class="options-container">
+                                ${optionsHtml}
+                            </div>
+                            <div class="motivational-message arabic">
+                                ${randomMessage}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                updateButtons();
+                updateProgress();
+                updateQuestionNavigation();
+            }
+
+            function updateButtons() {
+                prevBtn.style.display = currentQuestionIndex > 0 ? 'block' : 'none';
+                if (currentQuestionIndex === shuffledQuizData.length - 1) {
+                    nextBtn.textContent = 'Submit Exam';
+                } else {
+                    nextBtn.textContent = 'Next';
+                }
+            }
+            
+            function updateProgress() {
+                const progress = ((currentQuestionIndex + 1) / shuffledQuizData.length) * 100;
+                progressBar.style.width = `${progress}%`;
+                progressBar.setAttribute('aria-valuenow', progress);
+            }
+
+            function saveAnswer() {
+                const q = shuffledQuizData[currentQuestionIndex];
+                const isMultiChoice = Array.isArray(q.answer);
+                
+                if (isMultiChoice) {
+                    const inputElements = document.querySelectorAll(`input[name^="question${currentQuestionIndex}"]:checked`);
+                    userAnswers[currentQuestionIndex] = Array.from(inputElements).map(input => input.value);
+                } else {
+                    const inputElement = document.querySelector(`input[name="question${currentQuestionIndex}"]:checked`);
+                    userAnswers[currentQuestionIndex] = inputElement ? inputElement.value : null;
+                }
+            }
+
+            function endQuiz() {
+                clearInterval(timerInterval);
+                let correctCount = 0;
+                let resultsHtml = `<h2 class="text-center mb-4">Exam Results</h2>`;
+                
+                userAnswers.forEach((userAnswer, index) => {
+                    const question = shuffledQuizData[index];
+                    const correctAnswer = question.answer;
+                    const isCorrect = Array.isArray(correctAnswer) 
+                        ? JSON.stringify((userAnswer || []).sort()) === JSON.stringify(correctAnswer.sort()) 
+                        : userAnswer === correctAnswer;
+                    
+                    if (isCorrect) {
+                        correctCount++;
+                    }
+
+                    const resultClass = isCorrect ? 'correct' : 'incorrect';
+                    
+                    resultsHtml += `
+                        <div class="result-item ${resultClass}">
+                            <div class="result-title">Question ${index + 1}: ${question.question}</div>
+                            <div class="user-answer mt-2">Your Answer: ${Array.isArray(userAnswer) ? (userAnswer.length > 0 ? userAnswer.join(', ') : 'Not answered') : (userAnswer || 'Not answered')}</div>
+                            ${!isCorrect ? `<div class="correct-answer mt-1">Correct Answer: ${Array.isArray(correctAnswer) ? correctAnswer.join(', ') : correctAnswer}</div>` : ''}
+                        </div>
+                    `;
+                });
+
+                const score = (correctCount / shuffledQuizData.length) * 100;
+                const scoreHtml = `<h3 class="text-center my-4">Your Score: ${score.toFixed(2)}% (${correctCount}/${shuffledQuizData.length})</h3>`;
+                
+                quizContainer.innerHTML = scoreHtml + resultsHtml;
+                quizNavigation.style.display = 'none';
+                progressContainer.style.display = 'none';
+                questionNavContainer.style.display = 'none';
+                restartBtn.style.display = 'block';
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Exam Submitted!',
+                    html: `You scored ${score.toFixed(2)}%<br>Scroll down to see the correct answers.`,
+                    confirmButtonText: 'Great!'
+                });
+            }
+
+            nextBtn.addEventListener('click', () => {
+                saveAnswer();
+                updateQuestionNavigation();
+                
+                if (currentQuestionIndex < shuffledQuizData.length - 1) {
+                    currentQuestionIndex++;
+                    renderQuestion();
+                } else {
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: "You won't be able to go back and change your answers!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#424874',
+                        cancelButtonColor: '#aaa',
+                        confirmButtonText: 'Yes, submit it!'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            endQuiz();
+                        }
+                    });
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                saveAnswer();
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    renderQuestion();
+                }
+            });
+
+            restartExamBtn.addEventListener('click', () => {
+                // Reset everything and show login form again
+                currentQuestionIndex = 0;
+                timeLeft = totalTime;
+                userAnswers = new Array(shuffledQuizData.length).fill(null);
+                
+                loginContainer.style.display = 'block';
+                studentInfoBar.style.display = 'none';
+                quizContainer.style.display = 'none';
+                questionNavContainer.style.display = 'none';
+                quizNavigation.style.display = 'none';
+                progressContainer.style.display = 'none';
+                timerDisplay.style.display = 'none';
+                restartBtn.style.display = 'none';
+                
+                // Clear login form and reset validation
+                document.getElementById('studentName').value = '';
+                document.getElementById('studentID').value = '';
+                loginForm.classList.remove('was-validated');
+            });
+        });
+    </script>
+</body>
+</html>
